@@ -1,7 +1,7 @@
 # Final Project Report: LAN Chat & File Transfer over TCP
 
 **Author:** [Your name]  ·  **Course:** Computer Networks, Fall 2026  ·  **Date:** December 2026
-**Repository:** [GitHub link]
+**Repository:** https://github.com/NedvedO/lan-chat-tcp
 
 ---
 
@@ -162,7 +162,7 @@ are dropped without affecting other users. Received filenames go through
 
 ## 3. Demonstration
 
-**Repository:** [GitHub link]. The README explains setup and every command.
+**Repository:** https://github.com/NedvedO/lan-chat-tcp. The README explains setup and every command.
 **Video:** [link, optional]
 
 ### Automated tests
