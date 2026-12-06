@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" fill="#ffffff"/>
+  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Network Topology: LAN Chat &amp; File Transfer</text>
+
+  <!-- Internet -->
+  <rect x="620" y="55" width="140" height="60" rx="30" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="690" y="82" text-anchor="middle" fill="#374151">Internet</text>
+  <text x="690" y="99" text-anchor="middle" font-size="11" fill="#6b7280">(not used by the app)</text>
+  <line x1="500" y1="85" x2="620" y2="85" stroke="#9ca3af" stroke-dasharray="5,4"/>
+
+  <!-- Router -->
+  <rect x="300" y="45" width="200" height="80" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="400" y="70" text-anchor="middle" font-weight="bold" fill="#0c4a6e">Home Wi-Fi Router</text>
+  <text x="400" y="89" text-anchor="middle" fill="#0c4a6e">Gateway 192.168.1.1</text>
+  <text x="400" y="107" text-anchor="middle" font-size="12" fill="#0c4a6e">DHCP · switching · NAT</text>
+
+  <!-- links -->
+  <line x1="360" y1="125" x2="210" y2="225" stroke="#0369a1" stroke-width="2"/>
+  <line x1="440" y1="125" x2="590" y2="225" stroke="#0369a1" stroke-width="2"/>
+  <text x="250" y="168" text-anchor="middle" font-size="12" fill="#0369a1">Wi-Fi (802.11)</text>
+  <text x="550" y="168" text-anchor="middle" font-size="12" fill="#0369a1">Wi-Fi (802.11)</text>
+  <text x="400" y="160" text-anchor="middle" font-size="12" fill="#374151">Subnet 192.168.1.0/24</text>
+
+  <!-- Machine A -->
+  <rect x="50" y="225" width="320" height="180" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="210" y="248" text-anchor="middle" font-weight="bold" fill="#14532d">Machine A: Windows 11 laptop</text>
+  <text x="210" y="266" text-anchor="middle" font-size="12" fill="#14532d">IP 192.168.1.216 (assigned by DHCP)</text>
+  <rect x="70" y="280" width="280" height="34" rx="5" fill="#fff" stroke="#15803d"/>
+  <text x="210" y="302" text-anchor="middle" fill="#111"><tspan font-weight="bold">server.py</tspan>  listening on TCP 0.0.0.0:5050</text>
+  <rect x="70" y="320" width="280" height="34" rx="5" fill="#fff" stroke="#15803d"/>
+  <text x="210" y="342" text-anchor="middle" fill="#111"><tspan font-weight="bold">client.py</tspan> (alice) → 127.0.0.1:5050</text>
+  <rect x="70" y="360" width="280" height="34" rx="5" fill="#fff" stroke="#15803d"/>
+  <text x="210" y="382" text-anchor="middle" fill="#111"><tspan font-weight="bold">Wireshark</tspan>: filter tcp.port == 5050</text>
+
+  <!-- Machine B -->
+  <rect x="430" y="225" width="320" height="180" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="590" y="248" text-anchor="middle" font-weight="bold" fill="#581c87">Machine B: second computer</text>
+  <text x="590" y="266" text-anchor="middle" font-size="12" fill="#581c87">IP 192.168.1.x (assigned by DHCP)</text>
+  <rect x="450" y="280" width="280" height="34" rx="5" fill="#fff" stroke="#7e22ce"/>
+  <text x="590" y="302" text-anchor="middle" fill="#111"><tspan font-weight="bold">client.py</tspan> (bob) → 192.168.1.216:5050</text>
+  <rect x="450" y="320" width="280" height="34" rx="5" fill="#fff" stroke="#7e22ce"/>
+  <text x="590" y="342" text-anchor="middle" fill="#111"><tspan font-weight="bold">client.py</tspan> (carol) → 192.168.1.216:5050</text>
+  <text x="590" y="382" text-anchor="middle" font-size="12" fill="#581c87">ephemeral source ports chosen by the OS</text>
+
+  <!-- logical TCP connection -->
+  <path d="M450,297 C410,297 400,297 352,297" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+  <text x="400" y="430" text-anchor="middle" font-size="12" fill="#c2410c">dashed = logical TCP connections from remote clients to the server (they physically travel through the router)</text>
+</svg>

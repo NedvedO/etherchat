@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="620" fill="#fff"/>
+  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Communication Flow: one session</text>
+
+  <!-- participants -->
+  <rect x="60" y="45" width="120" height="34" rx="5" fill="#f0fdf4" stroke="#15803d"/>
+  <text x="120" y="67" text-anchor="middle" font-weight="bold">alice (client)</text>
+  <rect x="340" y="45" width="120" height="34" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="400" y="67" text-anchor="middle" font-weight="bold">server.py</text>
+  <rect x="620" y="45" width="120" height="34" rx="5" fill="#faf5ff" stroke="#7e22ce"/>
+  <text x="680" y="67" text-anchor="middle" font-weight="bold">bob (client)</text>
+  <line x1="120" y1="79" x2="120" y2="600" stroke="#d1d5db" stroke-dasharray="4,4"/>
+  <line x1="400" y1="79" x2="400" y2="600" stroke="#d1d5db" stroke-dasharray="4,4"/>
+  <line x1="680" y1="79" x2="680" y2="600" stroke="#d1d5db" stroke-dasharray="4,4"/>
+
+  <!-- 1 handshake -->
+  <rect x="20" y="92" width="760" height="86" fill="#f9fafb"/>
+  <text x="28" y="108" font-size="12" font-weight="bold" fill="#6b7280">1  TCP 3-way handshake (kernel)</text>
+  <line x1="120" y1="122" x2="398" y2="122" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="117" text-anchor="middle" fill="#6b7280">SYN</text>
+  <line x1="400" y1="144" x2="122" y2="144" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="139" text-anchor="middle" fill="#6b7280">SYN-ACK</text>
+  <line x1="120" y1="166" x2="398" y2="166" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="161" text-anchor="middle" fill="#6b7280">ACK</text>
+
+  <!-- 2 registration -->
+  <text x="28" y="200" font-size="12" font-weight="bold" fill="#6b7280">2  Registration</text>
+  <line x1="120" y1="220" x2="398" y2="220" stroke="#111" marker-end="url(#a)"/><text x="260" y="215" text-anchor="middle">hello {nick: "alice"}</text>
+  <line x1="400" y1="244" x2="122" y2="244" stroke="#111" marker-end="url(#a)"/><text x="260" y="239" text-anchor="middle">welcome {users: [alice, bob]}</text>
+  <line x1="400" y1="244" x2="678" y2="244" stroke="#111" marker-end="url(#a)"/><text x="540" y="239" text-anchor="middle">system "alice joined"</text>
+
+  <!-- 3 chat -->
+  <rect x="20" y="258" width="760" height="70" fill="#f9fafb"/>
+  <text x="28" y="274" font-size="12" font-weight="bold" fill="#6b7280">3  Broadcast chat</text>
+  <line x1="120" y1="294" x2="398" y2="294" stroke="#111" marker-end="url(#a)"/><text x="260" y="289" text-anchor="middle">chat {text: "hi bob"}</text>
+  <line x1="400" y1="316" x2="678" y2="316" stroke="#111" marker-end="url(#a)"/><text x="540" y="311" text-anchor="middle">chat {from: "alice", text: "hi bob"}</text>
+
+  <!-- 4 file -->
+  <text x="28" y="350" font-size="12" font-weight="bold" fill="#6b7280">4  File transfer</text>
+  <line x1="120" y1="372" x2="398" y2="372" stroke="#111" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="260" y="360" text-anchor="middle">file {name, to: bob, sha256, size}</text>
+  <text x="260" y="388" text-anchor="middle" font-size="11" fill="#6b7280">+ raw file bytes (many TCP segments)</text>
+  <line x1="400" y1="406" x2="678" y2="406" stroke="#111" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="540" y="400" text-anchor="middle">file {from: alice, ...} + bytes</text>
+  <rect x="610" y="414" width="140" height="36" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="680" y="429" text-anchor="middle" font-size="11">verify SHA-256,</text>
+  <text x="680" y="443" text-anchor="middle" font-size="11">save to downloads/</text>
+  <line x1="400" y1="430" x2="122" y2="430" stroke="#111" marker-end="url(#a)"/><text x="260" y="425" text-anchor="middle">system "sent hello.txt (61 bytes)"</text>
+
+  <!-- 5 close -->
+  <rect x="20" y="464" width="760" height="130" fill="#f9fafb"/>
+  <text x="28" y="480" font-size="12" font-weight="bold" fill="#6b7280">5  Graceful disconnect</text>
+  <line x1="120" y1="500" x2="398" y2="500" stroke="#111" marker-end="url(#a)"/><text x="260" y="495" text-anchor="middle">quit</text>
+  <line x1="400" y1="522" x2="122" y2="522" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="517" text-anchor="middle" fill="#6b7280">FIN (server closes first)</text>
+  <line x1="120" y1="544" x2="398" y2="544" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="539" text-anchor="middle" fill="#6b7280">ACK, then FIN</text>
+  <line x1="400" y1="566" x2="122" y2="566" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="561" text-anchor="middle" fill="#6b7280">ACK</text>
+  <line x1="400" y1="544" x2="678" y2="544" stroke="#111" marker-end="url(#a)"/><text x="540" y="539" text-anchor="middle">system "alice left"</text>
+
+  <text x="400" y="612" text-anchor="middle" font-size="11" fill="#6b7280">gray = TCP control segments handled by the OS · black = application frames (4-byte length + JSON header [+ payload])</text>
+</svg>
