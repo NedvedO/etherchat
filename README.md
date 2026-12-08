@@ -1,92 +1,107 @@
-# LAN Chat & File Transfer over TCP
+# EtherChat: Chat over Raw Ethernet Frames (Layer 2 only)
 
-A multi-client chat and file-sharing application built directly on TCP sockets in
-Python, using a custom length-prefixed application-layer protocol. One machine runs
-the server; any number of clients on the same network connect to it to chat
-publicly, send private messages, and transfer files whose integrity is verified
-with SHA-256.
+A peer-to-peer chat that runs directly on Ethernet frames, with **no IP addresses,
+no TCP and no UDP**. Nodes address each other only by MAC address, using a custom
+message format inside frames with EtherType `0x88B5` (IEEE 802 "local experimental").
 
-No third-party packages: Python 3.10+ standard library only.
+Features:
+- **Discovery** by broadcasting `HELLO` to `ff:ff:ff:ff:ff:ff`; peers learn
+  nickname → MAC from the frames' source addresses (the same idea as ARP).
+- **Reliable private messages** with sequence numbers, ACKs, timeout and
+  retransmission (stop-and-wait), plus duplicate detection.
+- **Broadcast messages** to everyone on the segment.
+- **CRC-32** on every message so corrupted frames are discarded.
+- `--verbose` prints every frame (MACs, type, sequence number); `--drop 0.3`
+  simulates 30% frame loss to show retransmission working.
+
+Built with Python 3 and [Scapy](https://scapy.net/); tested between a Windows 11 host
+and a CachyOS Linux VM in VirtualBox.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `protocol.py` | Frame format (4-byte length + JSON header + raw payload), send/receive helpers |
-| `server.py` | Threaded TCP server: one thread per client, relays chat, DMs and files |
-| `client.py` | Command-line client with a background receive thread |
-| `test_chat.py` | End-to-end tests against a real server socket |
-| `sample_data/` | Sample files to transfer in the demo |
-| `docs/` | Topology and message-flow diagrams |
+| `ethproto.py` | Message format inside the Ethernet payload: encode/decode, CRC-32 |
+| `node.py` | Protocol logic: discovery, ACK/retransmit, duplicates, broadcast |
+| `ethchat.py` | Command-line chat; sends/captures raw frames with Scapy |
+| `test_ethchat.py` | 14 tests, including a simulated lossy Ethernet segment |
+| `docs/` | Topology, frame-format and message-flow diagrams |
 
-## Running it
+## Setup
 
-### 1. Start the server (machine A)
+### 1. Give the VM a host-only network adapter
 
-```powershell
-python server.py
-```
+The host-only network is a virtual Ethernet segment shared by Windows and the VM.
+(Bridging over Wi-Fi does not work for this: VirtualBox rewrites MAC addresses on
+wireless bridges.)
 
-It prints the machine's LAN address, e.g. `listening on port 5050 (LAN address 192.168.1.216)`.
-On Windows, the first run shows a **Windows Defender Firewall** prompt: allow it on
-**Private networks** or other machines can't connect.
+With the VM **powered off**, in VirtualBox: *Settings → Network → Adapter 2 →
+Enable*, *Attached to: Host-only Adapter*, *Name: VirtualBox Host-Only Ethernet Adapter*.
+Keep Adapter 1 as NAT so the VM still has internet for installing packages.
 
-### 2. Connect clients
-
-On the same machine:
+Or from PowerShell:
 
 ```powershell
-python client.py --nick alice
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifyvm CachyOS --nic2 hostonly --hostonlyadapter2 "VirtualBox Host-Only Ethernet Adapter"
 ```
 
-From another machine on the same Wi-Fi (copy the folder over first), using the
-address the server printed:
+### 2. Windows host
+
+Requires [Npcap](https://npcap.com/) (installed with Wireshark) and Python 3.10+.
 
 ```powershell
-python client.py --nick bob --host 192.168.1.216
+pip install scapy
+python ethchat.py --list
+python ethchat.py --iface "VirtualBox Host-Only Ethernet Adapter" --nick win --verbose
 ```
 
-### 3. Commands
+### 3. Linux VM (CachyOS / Arch)
+
+```bash
+sudo pacman -S --needed python-scapy git
+git clone https://github.com/NedvedO/lan-chat-tcp.git && cd lan-chat-tcp
+ip -br link                      # find the host-only NIC (e.g. enp0s8)
+sudo ip link set enp0s8 up
+sudo python3 ethchat.py --iface enp0s8 --nick vm --verbose
+```
+
+Raw sockets need root on Linux, hence `sudo`.
+
+## Commands
 
 | Command | Effect |
 |---|---|
-| `hello everyone` | Broadcast to all users |
-| `/msg bob hi` | Private message to `bob` |
-| `/send sample_data/hello.txt` | Send a file to everyone |
-| `/send sample_data/hello.txt bob` | Send a file to `bob` only |
-| `/list` | Show who is online |
-| `/quit` | Disconnect |
+| `hello` | Broadcast to everyone (or to the `/to` target) |
+| `/msg vm hi` | Reliable private message (ACK + retransmit) |
+| `/all hi` | Broadcast to `ff:ff:ff:ff:ff:ff` |
+| `/to vm` / `/to all` | Set where plain text goes |
+| `/hello` | Re-run discovery |
+| `/peers` | Show nickname → MAC table |
+| `/stats` | Frames sent/received, retransmits, duplicates, corrupt, dropped |
+| `/quit` | Broadcast `BYE` and exit |
 
-Received files are saved to `downloads/<your-nick>/` and the client reports whether
-the SHA-256 checksum matched.
-
-## Running the tests
+## Tests
 
 ```powershell
-python -m unittest -v test_chat.py
+python -m unittest -v test_ethchat.py
 ```
 
-The tests start a real server on a free port and check welcome/join, duplicate
-nicknames, broadcast, private messages, a 3 MB file transfer with byte-for-byte and
-checksum comparison, and leave notices.
+The tests run the protocol over a simulated Ethernet segment and cover encoding,
+Ethernet padding, CRC corruption detection, discovery, unicast vs. broadcast delivery,
+lost frames, lost ACKs (duplicate suppression), giving up on a dead peer, and 40% random loss.
 
-## Capturing traffic with Wireshark
+## Seeing it in Wireshark
 
-- **Two machines:** capture on your Wi-Fi interface with display filter `tcp.port == 5050`.
-- **One machine:** capture on the **Adapter for loopback traffic capture** (Npcap) interface.
+Capture on **VirtualBox Host-Only Ethernet Adapter** with display filter
+`eth.type == 0x88b5`. Each frame shows only an Ethernet II header (destination MAC,
+source MAC, type `0x88b5`) followed by the EtherChat bytes. There is no IP layer.
+The message text is visible in the hex dump.
 
-Things to look for: the SYN / SYN-ACK / ACK handshake when a client connects, the
-4-byte length prefix followed by readable JSON in each packet's payload
-(right-click → Follow → TCP Stream), a file split across many TCP segments, and the
-FIN/ACK exchange on `/quit`.
-
-## Protocol
-
-Each message is one frame:
+## Frame format
 
 ```
-| 4 bytes: header length N (big-endian) | N bytes: JSON header | header["size"] bytes: payload |
+Ethernet:  | dst MAC 6 | src MAC 6 | EtherType 0x88B5 | payload 46-1500 | FCS 4 |
+Payload:   | "EC" 2 | ver 1 | type 1 | seq 2 | nick_len 1 | data_len 2 | nick | text | CRC-32 4 |
 ```
 
-Message types: `hello`, `welcome`, `chat`, `dm`, `list`, `users`, `file`, `system`,
-`error`, `quit`. See `protocol.py` for details.
+Types: 1 HELLO, 2 HELLO_REPLY, 3 CHAT, 4 BCAST, 5 ACK, 6 BYE. See `ethproto.py`.

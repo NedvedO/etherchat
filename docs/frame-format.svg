@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Helvetica, Arial, sans-serif" font-size="12.5">
+  <rect width="800" height="330" fill="#fff"/>
+  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">EtherChat Frame Format</text>
+
+  <!-- Ethernet frame row -->
+  <text x="20" y="62" font-weight="bold" fill="#374151">Ethernet II frame</text>
+  <g>
+    <rect x="20" y="72" width="120" height="50" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="80" y="93" text-anchor="middle" font-weight="bold">Dest MAC</text><text x="80" y="111" text-anchor="middle">6 bytes</text>
+    <rect x="140" y="72" width="120" height="50" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="200" y="93" text-anchor="middle" font-weight="bold">Source MAC</text><text x="200" y="111" text-anchor="middle">6 bytes</text>
+    <rect x="260" y="72" width="100" height="50" fill="#fde68a" stroke="#b45309"/>
+    <text x="310" y="93" text-anchor="middle" font-weight="bold">EtherType</text><text x="310" y="111" text-anchor="middle">0x88B5</text>
+    <rect x="360" y="72" width="320" height="50" fill="#f0fdf4" stroke="#15803d"/>
+    <text x="520" y="93" text-anchor="middle" font-weight="bold">Payload: EtherChat message</text><text x="520" y="111" text-anchor="middle">46 to 1500 bytes (padded if short)</text>
+    <rect x="680" y="72" width="100" height="50" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="730" y="93" text-anchor="middle" font-weight="bold">FCS</text><text x="730" y="111" text-anchor="middle">4 B, by NIC</text>
+  </g>
+  <text x="190" y="140" text-anchor="middle" font-size="11.5" fill="#0369a1">ff:ff:ff:ff:ff:ff = broadcast</text>
+  <text x="520" y="140" text-anchor="middle" font-size="11.5" fill="#b91c1c">no IP header, no TCP/UDP header</text>
+
+  <!-- zoom lines -->
+  <line x1="360" y1="122" x2="20" y2="190" stroke="#15803d" stroke-dasharray="4,3"/>
+  <line x1="680" y1="122" x2="780" y2="190" stroke="#15803d" stroke-dasharray="4,3"/>
+
+  <!-- payload row -->
+  <text x="20" y="182" font-weight="bold" fill="#374151">EtherChat payload</text>
+  <g>
+    <rect x="20" y="190" width="70" height="56" fill="#fff" stroke="#15803d"/>
+    <text x="55" y="212" text-anchor="middle" font-weight="bold">magic</text><text x="55" y="230" text-anchor="middle">2 "EC"</text>
+    <rect x="90" y="190" width="60" height="56" fill="#fff" stroke="#15803d"/>
+    <text x="120" y="212" text-anchor="middle" font-weight="bold">ver</text><text x="120" y="230" text-anchor="middle">1</text>
+    <rect x="150" y="190" width="60" height="56" fill="#fff" stroke="#15803d"/>
+    <text x="180" y="212" text-anchor="middle" font-weight="bold">type</text><text x="180" y="230" text-anchor="middle">1</text>
+    <rect x="210" y="190" width="70" height="56" fill="#fff" stroke="#15803d"/>
+    <text x="245" y="212" text-anchor="middle" font-weight="bold">seq</text><text x="245" y="230" text-anchor="middle">2</text>
+    <rect x="280" y="190" width="80" height="56" fill="#fff" stroke="#15803d"/>
+    <text x="320" y="212" text-anchor="middle" font-weight="bold">nick_len</text><text x="320" y="230" text-anchor="middle">1</text>
+    <rect x="360" y="190" width="80" height="56" fill="#fff" stroke="#15803d"/>
+    <text x="400" y="212" text-anchor="middle" font-weight="bold">data_len</text><text x="400" y="230" text-anchor="middle">2</text>
+    <rect x="440" y="190" width="90" height="56" fill="#dcfce7" stroke="#15803d"/>
+    <text x="485" y="212" text-anchor="middle" font-weight="bold">nick</text><text x="485" y="230" text-anchor="middle">≤ 20, UTF-8</text>
+    <rect x="530" y="190" width="150" height="56" fill="#dcfce7" stroke="#15803d"/>
+    <text x="605" y="212" text-anchor="middle" font-weight="bold">message text</text><text x="605" y="230" text-anchor="middle">≤ 1467, UTF-8</text>
+    <rect x="680" y="190" width="100" height="56" fill="#fee2e2" stroke="#b91c1c"/>
+    <text x="730" y="212" text-anchor="middle" font-weight="bold">CRC-32</text><text x="730" y="230" text-anchor="middle">4</text>
+  </g>
+  <text x="230" y="266" text-anchor="middle" font-size="11.5" fill="#6b7280">9-byte fixed header (big-endian)</text>
+  <line x1="20" y1="256" x2="440" y2="256" stroke="#9ca3af"/>
+
+  <text x="20" y="296" font-size="12" fill="#374151">type: 1 HELLO · 2 HELLO_REPLY · 3 CHAT (reliable, unicast) · 4 BCAST (broadcast) · 5 ACK · 6 BYE</text>
+  <text x="20" y="318" font-size="12" fill="#374151">CRC-32 covers every payload byte before it; the length fields let the receiver ignore Ethernet padding.</text>
+</svg>

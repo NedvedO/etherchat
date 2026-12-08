@@ -1,65 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Helvetica, Arial, sans-serif" font-size="13">
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
-    </marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
-    </marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
   </defs>
-  <rect width="800" height="620" fill="#fff"/>
-  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Communication Flow: one session</text>
+  <rect width="800" height="600" fill="#fff"/>
+  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Communication Flow: discovery, reliable delivery, broadcast</text>
 
-  <!-- participants -->
-  <rect x="60" y="45" width="120" height="34" rx="5" fill="#f0fdf4" stroke="#15803d"/>
-  <text x="120" y="67" text-anchor="middle" font-weight="bold">alice (client)</text>
-  <rect x="340" y="45" width="120" height="34" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
-  <text x="400" y="67" text-anchor="middle" font-weight="bold">server.py</text>
-  <rect x="620" y="45" width="120" height="34" rx="5" fill="#faf5ff" stroke="#7e22ce"/>
-  <text x="680" y="67" text-anchor="middle" font-weight="bold">bob (client)</text>
-  <line x1="120" y1="79" x2="120" y2="600" stroke="#d1d5db" stroke-dasharray="4,4"/>
-  <line x1="400" y1="79" x2="400" y2="600" stroke="#d1d5db" stroke-dasharray="4,4"/>
-  <line x1="680" y1="79" x2="680" y2="600" stroke="#d1d5db" stroke-dasharray="4,4"/>
+  <rect x="90" y="45" width="180" height="40" rx="5" fill="#f0fdf4" stroke="#15803d"/>
+  <text x="180" y="63" text-anchor="middle" font-weight="bold">win (Windows host)</text>
+  <text x="180" y="78" text-anchor="middle" font-size="11">0a:00:27:00:00:14</text>
+  <rect x="530" y="45" width="180" height="40" rx="5" fill="#faf5ff" stroke="#7e22ce"/>
+  <text x="620" y="63" text-anchor="middle" font-weight="bold">vm (CachyOS guest)</text>
+  <text x="620" y="78" text-anchor="middle" font-size="11">08:00:27:xx:xx:xx</text>
+  <line x1="180" y1="85" x2="180" y2="585" stroke="#d1d5db" stroke-dasharray="4,4"/>
+  <line x1="620" y1="85" x2="620" y2="585" stroke="#d1d5db" stroke-dasharray="4,4"/>
 
-  <!-- 1 handshake -->
-  <rect x="20" y="92" width="760" height="86" fill="#f9fafb"/>
-  <text x="28" y="108" font-size="12" font-weight="bold" fill="#6b7280">1  TCP 3-way handshake (kernel)</text>
-  <line x1="120" y1="122" x2="398" y2="122" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="117" text-anchor="middle" fill="#6b7280">SYN</text>
-  <line x1="400" y1="144" x2="122" y2="144" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="139" text-anchor="middle" fill="#6b7280">SYN-ACK</text>
-  <line x1="120" y1="166" x2="398" y2="166" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="161" text-anchor="middle" fill="#6b7280">ACK</text>
+  <!-- 1 discovery -->
+  <rect x="20" y="95" width="760" height="105" fill="#f9fafb"/>
+  <text x="28" y="112" font-size="12" font-weight="bold" fill="#6b7280">1  Discovery (like ARP)</text>
+  <line x1="180" y1="135" x2="610" y2="135" stroke="#111"/><polygon points="620.0,135.0 610.0,130.0 610.0,140.0" fill="#111"/>
+  <text x="400" y="130" text-anchor="middle">HELLO   dst = ff:ff:ff:ff:ff:ff (broadcast)</text>
+  <line x1="620" y1="165" x2="190" y2="165" stroke="#111"/><polygon points="180.0,165.0 190.0,160.0 190.0,170.0" fill="#111"/>
+  <text x="400" y="160" text-anchor="middle">HELLO_REPLY   dst = 0a:00:27:00:00:14 (unicast)</text>
+  <text x="400" y="190" text-anchor="middle" font-size="11.5" fill="#6b7280">each side learns nickname → MAC from the frame's source address</text>
 
-  <!-- 2 registration -->
-  <text x="28" y="200" font-size="12" font-weight="bold" fill="#6b7280">2  Registration</text>
-  <line x1="120" y1="220" x2="398" y2="220" stroke="#111" marker-end="url(#a)"/><text x="260" y="215" text-anchor="middle">hello {nick: "alice"}</text>
-  <line x1="400" y1="244" x2="122" y2="244" stroke="#111" marker-end="url(#a)"/><text x="260" y="239" text-anchor="middle">welcome {users: [alice, bob]}</text>
-  <line x1="400" y1="244" x2="678" y2="244" stroke="#111" marker-end="url(#a)"/><text x="540" y="239" text-anchor="middle">system "alice joined"</text>
+  <!-- 2 reliable with loss -->
+  <text x="28" y="222" font-size="12" font-weight="bold" fill="#6b7280">2  Reliable private message (stop-and-wait)</text>
+  <line x1="180" y1="248" x2="432" y2="248" stroke="#b91c1c" stroke-dasharray="6,4"/><polygon points="442.0,248.0 432.0,243.0 432.0,253.0" fill="#b91c1c"/>
+  <text x="310" y="243" text-anchor="middle">CHAT seq=1 "hi"</text>
+  <text x="460" y="253" font-size="18" font-weight="bold" fill="#b91c1c">✗</text>
+  <text x="480" y="252" font-size="11.5" fill="#b91c1c">lost</text>
+  <rect x="40" y="262" width="130" height="34" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="105" y="277" text-anchor="middle" font-size="11">no ACK within 1 s</text>
+  <text x="105" y="290" text-anchor="middle" font-size="11">→ retransmit</text>
+  <line x1="180" y1="312" x2="610" y2="312" stroke="#111"/><polygon points="620.0,312.0 610.0,307.0 610.0,317.0" fill="#111"/>
+  <text x="400" y="307" text-anchor="middle">CHAT seq=1 "hi"  (retransmission)</text>
+  <rect x="630" y="318" width="150" height="34" rx="4" fill="#dcfce7" stroke="#15803d"/>
+  <text x="705" y="333" text-anchor="middle" font-size="11">CRC ok, new seq</text>
+  <text x="705" y="346" text-anchor="middle" font-size="11">→ display message</text>
+  <line x1="620" y1="345" x2="190" y2="345" stroke="#111"/><polygon points="180.0,345.0 190.0,340.0 190.0,350.0" fill="#111"/>
+  <text x="400" y="340" text-anchor="middle">ACK seq=1</text>
+  <text x="400" y="372" text-anchor="middle" font-size="11.5" fill="#6b7280">if an ACK is lost instead, the duplicate CHAT is re-ACKed but not displayed twice</text>
 
-  <!-- 3 chat -->
-  <rect x="20" y="258" width="760" height="70" fill="#f9fafb"/>
-  <text x="28" y="274" font-size="12" font-weight="bold" fill="#6b7280">3  Broadcast chat</text>
-  <line x1="120" y1="294" x2="398" y2="294" stroke="#111" marker-end="url(#a)"/><text x="260" y="289" text-anchor="middle">chat {text: "hi bob"}</text>
-  <line x1="400" y1="316" x2="678" y2="316" stroke="#111" marker-end="url(#a)"/><text x="540" y="311" text-anchor="middle">chat {from: "alice", text: "hi bob"}</text>
+  <!-- 3 broadcast -->
+  <rect x="20" y="390" width="760" height="80" fill="#f9fafb"/>
+  <text x="28" y="407" font-size="12" font-weight="bold" fill="#6b7280">3  Broadcast chat (unreliable, no ACK)</text>
+  <line x1="620" y1="440" x2="190" y2="440" stroke="#111"/><polygon points="180.0,440.0 190.0,435.0 190.0,445.0" fill="#111"/>
+  <text x="400" y="435" text-anchor="middle">BCAST seq=2 "hello everyone"   dst = ff:ff:ff:ff:ff:ff</text>
+  <text x="400" y="460" text-anchor="middle" font-size="11.5" fill="#6b7280">every node on the segment receives it, like ARP requests or DHCP discovery</text>
 
-  <!-- 4 file -->
-  <text x="28" y="350" font-size="12" font-weight="bold" fill="#6b7280">4  File transfer</text>
-  <line x1="120" y1="372" x2="398" y2="372" stroke="#111" stroke-width="2.5" marker-end="url(#a)"/>
-  <text x="260" y="360" text-anchor="middle">file {name, to: bob, sha256, size}</text>
-  <text x="260" y="388" text-anchor="middle" font-size="11" fill="#6b7280">+ raw file bytes (many TCP segments)</text>
-  <line x1="400" y1="406" x2="678" y2="406" stroke="#111" stroke-width="2.5" marker-end="url(#a)"/>
-  <text x="540" y="400" text-anchor="middle">file {from: alice, ...} + bytes</text>
-  <rect x="610" y="414" width="140" height="36" rx="4" fill="#fef3c7" stroke="#d97706"/>
-  <text x="680" y="429" text-anchor="middle" font-size="11">verify SHA-256,</text>
-  <text x="680" y="443" text-anchor="middle" font-size="11">save to downloads/</text>
-  <line x1="400" y1="430" x2="122" y2="430" stroke="#111" marker-end="url(#a)"/><text x="260" y="425" text-anchor="middle">system "sent hello.txt (61 bytes)"</text>
-
-  <!-- 5 close -->
-  <rect x="20" y="464" width="760" height="130" fill="#f9fafb"/>
-  <text x="28" y="480" font-size="12" font-weight="bold" fill="#6b7280">5  Graceful disconnect</text>
-  <line x1="120" y1="500" x2="398" y2="500" stroke="#111" marker-end="url(#a)"/><text x="260" y="495" text-anchor="middle">quit</text>
-  <line x1="400" y1="522" x2="122" y2="522" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="517" text-anchor="middle" fill="#6b7280">FIN (server closes first)</text>
-  <line x1="120" y1="544" x2="398" y2="544" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="539" text-anchor="middle" fill="#6b7280">ACK, then FIN</text>
-  <line x1="400" y1="566" x2="122" y2="566" stroke="#6b7280" marker-end="url(#g)"/><text x="260" y="561" text-anchor="middle" fill="#6b7280">ACK</text>
-  <line x1="400" y1="544" x2="678" y2="544" stroke="#111" marker-end="url(#a)"/><text x="540" y="539" text-anchor="middle">system "alice left"</text>
-
-  <text x="400" y="612" text-anchor="middle" font-size="11" fill="#6b7280">gray = TCP control segments handled by the OS · black = application frames (4-byte length + JSON header [+ payload])</text>
+  <!-- 4 bye -->
+  <text x="28" y="492" font-size="12" font-weight="bold" fill="#6b7280">4  Leave</text>
+  <line x1="180" y1="518" x2="610" y2="518" stroke="#111"/><polygon points="620.0,518.0 610.0,513.0 610.0,523.0" fill="#111"/>
+  <text x="400" y="513" text-anchor="middle">BYE   dst = ff:ff:ff:ff:ff:ff</text>
+  <text x="400" y="545" text-anchor="middle" font-size="11.5" fill="#6b7280">peers remove "win" from their nickname → MAC table</text>
+  <text x="400" y="580" text-anchor="middle" font-size="11" fill="#6b7280">every arrow is one Ethernet frame with EtherType 0x88B5; no IP or TCP is involved</text>
 </svg>
