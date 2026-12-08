@@ -59,7 +59,7 @@ python ethchat.py --iface "VirtualBox Host-Only Ethernet Adapter" --nick win --v
 
 ```bash
 sudo pacman -S --needed python-scapy git
-git clone https://github.com/NedvedO/lan-chat-tcp.git && cd lan-chat-tcp
+git clone https://github.com/NedvedO/etherchat.git && cd etherchat
 ip -br link                      # find the host-only NIC (e.g. enp0s8)
 sudo ip link set enp0s8 up
 sudo python3 ethchat.py --iface enp0s8 --nick vm --verbose

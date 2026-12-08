@@ -1,7 +1,7 @@
 # Final Project Report: EtherChat, Chat over Raw Ethernet Frames
 
 **Author:** [Your name]  ·  **Course:** Computer Networks, Fall 2026  ·  **Date:** December 2026
-**Repository:** https://github.com/NedvedO/lan-chat-tcp
+**Repository:** https://github.com/NedvedO/etherchat
 
 ---
 
@@ -183,7 +183,7 @@ lost frames, lost ACKs and corruption deterministically, without a network.
 
 ## 3. Demonstration
 
-**Repository:** https://github.com/NedvedO/lan-chat-tcp. The README has setup
+**Repository:** https://github.com/NedvedO/etherchat. The README has setup
 instructions for both machines.
 **Video:** [link, optional]
 
